@@ -1,14 +1,15 @@
 import { useTranslations } from "next-intl";
 import { site } from "@/content/data";
-import { GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
+import { Mail } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
 
 export function SocialLinks({ className = "" }: { className?: string }) {
   const t = useTranslations("hero");
 
   const links = [
-    { href: site.github, label: "GitHub", Icon: GitHubIcon, external: true },
-    { href: site.linkedin, label: "LinkedIn", Icon: LinkedInIcon, external: true },
-    { href: `mailto:${site.email}`, label: "Email", Icon: MailIcon, external: false },
+    { href: site.github, label: "GitHub", Icon: FaGithub, external: true },
+    { href: site.linkedin, label: "LinkedIn", Icon: FaLinkedin, external: true },
+    { href: `mailto:${site.email}`, label: "Email", Icon: Mail, external: false },
   ];
 
   return (
@@ -27,7 +28,7 @@ export function SocialLinks({ className = "" }: { className?: string }) {
               : {})}
             className="surface-transition inline-flex h-9 w-9 items-center justify-center rounded-md text-[var(--color-muted)] transition-transform hover:-translate-y-0.5 hover:text-[var(--color-accent)] focus-visible:text-[var(--color-accent)]"
           >
-            <Icon aria-hidden />
+            <Icon size={20} aria-hidden />
           </a>
         </li>
       ))}

@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { site } from "@/content/data";
-import { ArrowUpIcon } from "./icons";
+import { ArrowUp } from "lucide-react";
 
 export function Footer() {
   const t = useTranslations("footer");
@@ -23,7 +23,7 @@ export function Footer() {
             className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--color-accent)]"
           >
             {t("backToTop")}
-            <ArrowUpIcon width={15} height={15} />
+            <ArrowUp width={15} height={15} />
           </a>
         </div>
       </div>

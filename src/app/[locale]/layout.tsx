@@ -5,6 +5,7 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, type Locale } from "@/i18n/routing";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { Spotlight } from "@/components/Spotlight";
 import "../globals.css";
 
 const inter = Inter({
@@ -73,15 +74,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
   return (
     <html lang={locale} suppressHydrationWarning className={inter.variable}>
       <body className="antialiased">
-        {/* Pre-paint: enable reveal animations only when JS is live, and
-            force-reveal everything after a timeout as a failsafe so content
-            can never be stuck invisible. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('reveal-fallback')},2500);",
-          }}
-        />
+        <Spotlight />
         <ThemeProvider>
           <NextIntlClientProvider>{children}</NextIntlClientProvider>
         </ThemeProvider>

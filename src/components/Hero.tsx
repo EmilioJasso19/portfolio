@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { site } from "@/content/data";
-import { DownloadIcon } from "./icons";
+import { Download } from "lucide-react";
 import { SocialLinks } from "./SocialLinks";
 import { Reveal } from "./Reveal";
 
@@ -60,7 +60,7 @@ export function Hero({ locale }: HeroProps) {
             download
             className="inline-flex items-center gap-1.5 px-2 py-2.5 text-sm font-medium text-[var(--color-muted)] transition-colors hover:text-[var(--color-accent)]"
           >
-            <DownloadIcon width={16} height={16} />
+            <Download width={16} height={16} />
             {nav("downloadCv")}
           </a>
         </div>

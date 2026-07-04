@@ -35,7 +35,7 @@
     "title": "Sobre mí",
     "p1": "Soy Andrés Emilio Jasso López, desarrollador frontend en Veracruz, México, con una base sólida de full stack. Me gusta la parte del trabajo donde un requerimiento vago se vuelve una interfaz limpia y un flujo que antes tomaba días de pronto toma minutos.",
     "p2": "En los últimos dos años he lanzado aplicaciones web empresariales y apps móviles de principio a fin, diseñando interfaces responsivas, integrando APIs REST y automatizando procesos que la gente detestaba hacer a mano.",
-    "p3": "Estoy terminando mi carrera de Ingeniería en Software en la Universidad Veracruzana, y me manejo con comodidad en inglés (B2). Estas son las herramientas que más uso:",
+    "p3": "Recién terminé mi carrera de Ingeniería en Software en la Universidad Veracruzana, y me manejo con comodidad en inglés (B2). Estas son las herramientas que más uso:",
     "educationLabel": "Formación",
     "education": "Ingeniería en Software - Universidad Veracruzana (Ago. 2022 - Jul. 2026)",
     "photoAlt": "Retrato de Emilio Jasso"
@@ -53,11 +53,11 @@
         "company": "ADMONTECH",
         "role": "Desarrollador Full Stack",
         "location": "Coatzacoalcos, Veracruz",
-        "period": "Mar. 2024 – Dic. 2025",
+        "period": "Mar. 2024 - Dic. 2025",
         "bullets": [
           "Desarrollé aplicaciones web empresariales con Laravel, Blade, Livewire, JavaScript y MySQL.",
-          "Diseñé interfaces responsivas e integré APIs REST para módulos de nómina, inventario y gestión.",
-          "Lancé un módulo automatizado de nómina (integración con APIs de RRHH e importación de Excel) que redujo el trabajo manual y los errores.",
+          "Diseñé interfaces responsivas e integré APIs REST para módulos de nómina, inventario y gestión de empleados.",
+          "Automaticé el módulo de nómina (integración con APIs de RRHH e importación de Excel) que redujo el trabajo manual y los errores.",
           "Automaticé la generación de reportes de inventario en PDF, reduciendo el tiempo de elaboración de 2 días a 1-2 horas.",
           "Colaboré en el día a día con Git y un flujo de trabajo Kanban."
         ]
@@ -75,7 +75,7 @@
     "items": {
       "rotomfit": {
         "name": "RotomFit",
-        "meta": "Freelance · 2025–2026",
+        "meta": "Freelance · 2025-2026",
         "description": "Plataforma para la gestión de consultorios de fisioterapia: reserva de citas, generador de rutinas de ejercicio y expedientes de pacientes en un solo lugar. Actualmente en producción con más de 60 usuarios registrados.",
         "imageAlt": "Plataforma de gestión de fisioterapia RotomFit"
       },
@@ -87,36 +87,27 @@
       },
       "domuschores": {
         "name": "DomusChores",
-        "meta": "Proyecto personal · 2026",
-        "description": "App para la gestión de tareas del hogar con autenticación JWT, autorización por roles y una arquitectura escalable con Expo Router y Zustand, además de persistencia local con AsyncStorage y SecureStore.",
+        "meta": "Proyecto de titulación · 2026",
+        "description": "App para la gestión de tareas del hogar desarrollada en Expo + React Native con autenticación JWT, autorización por roles y una arquitectura escalable con NestJS, además de persistencia local con AsyncStorage y SecureStore.",
         "imageAlt": "App de gestión de tareas del hogar DomusChores"
       },
       "print-orders": {
         "name": "Sistema de Gestión de Pedidos de Impresión",
         "meta": "Proyecto en equipo · 2025 · Frontend",
-        "description": "Paneles responsivos para administradores y clientes: componentes reutilizables, integración con APIs REST y un flujo con Git y code reviews. Responsable del frontend de principio a fin.",
+        "description": "Paneles responsivos para administradores y clientes: componentes reutilizables, integración con APIs REST y un flujo con Git y code reviews.",
         "imageAlt": "Panel de gestión de pedidos de impresión"
       }
     }
   },
   "contact": {
     "title": "Hablemos",
+    "lead": "Construyamos algo grande juntos.",
     "subtitle": "Estoy abierto a roles de frontend, backend o full stack, trabajo freelance o simplemente una buena conversación. Escríbeme y te respondo pronto.",
-    "emailLabel": "Escríbeme directamente",
-    "form": {
-      "name": "Nombre",
-      "namePlaceholder": "Tu nombre",
-      "email": "Correo",
-      "emailPlaceholder": "tu@ejemplo.com",
-      "message": "Mensaje",
-      "messagePlaceholder": "Cuéntame sobre tu proyecto o solo salúdame.",
-      "submit": "Enviar mensaje",
-      "sending": "Enviando…",
-      "success": "¡Gracias! Tu mensaje va en camino. Te respondo pronto.",
-      "error": "Algo salió mal. Mejor escríbeme directamente por correo.",
-      "required": "Este campo es obligatorio.",
-      "invalidEmail": "Ingresa un correo válido."
-    }
+    "emailLabel": "Correo",
+    "availability": "Disponible para trabajar",
+    "location": "Veracruz, México",
+    "sendEmail": "Envíame un correo",
+    "elsewhere": "Encuéntrame en"
   },
   "footer": {
     "builtWith": "Diseñado y construido por Emilio Jasso con Next.js y Tailwind CSS.",

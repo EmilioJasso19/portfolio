@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { skillGroups } from "@/content/data";
 import { SectionHeading } from "./SectionHeading";
+import { TechBadge } from "./TechBadge";
 import Image from "next/image";
 import { motion, Variants } from "motion/react";
 
@@ -111,12 +112,7 @@ export function About() {
 
                 <ul className="flex flex-wrap gap-2">
                   {group.items.map((item) => (
-                    <li
-                      key={item}
-                      className="surface-transition rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted transition-colors duration-300 hover:bg-accent hover:text-(--color-accent-foreground)"
-                    >
-                      {item}
-                    </li>
+                    <TechBadge key={item}>{item}</TechBadge>
                   ))}
                 </ul>
               </div>

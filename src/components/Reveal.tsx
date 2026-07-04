@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { type ReactNode } from "react";
+import { motion } from "motion/react";
 
 type RevealProps = {
   children: ReactNode;
@@ -11,13 +12,9 @@ type RevealProps = {
 };
 
 /**
- * Progressive-enhancement scroll reveal.
- *
- * Content is VISIBLE by default (see `.reveal` in globals.css). The hidden
- * pre-animation state is only applied when the `.js` class is present on
- * <html> (added by a pre-paint inline script), and a global failsafe reveals
- * everything after a short timeout. So if JavaScript is blocked, fails, or the
- * observer never fires, text is never trapped invisible.
+ * Scroll reveal powered by motion's `whileInView`. Fades and slides content up
+ * as it enters the viewport, once. Motion respects `prefers-reduced-motion`
+ * automatically, so no manual failsafe is needed.
  */
 export function Reveal({
   children,
@@ -25,38 +22,17 @@ export function Reveal({
   className = "",
   as: Tag = "div",
 }: RevealProps) {
-  const ref = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-
-    if (!("IntersectionObserver" in window)) {
-      node.dataset.visible = "true";
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          node.dataset.visible = "true";
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
+  const MotionTag = motion[Tag];
 
   return (
-    <Tag
-      ref={ref as never}
-      className={`reveal ${className}`}
-      style={{ transitionDelay: `${delay}ms` }}
+    <MotionTag
+      className={className}
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.6, ease: "easeOut", delay: delay / 1000 }}
     >
       {children}
-    </Tag>
+    </MotionTag>
   );
 }

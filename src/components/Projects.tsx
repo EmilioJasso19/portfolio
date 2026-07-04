@@ -2,7 +2,9 @@ import { useTranslations } from "next-intl";
 import { projects } from "@/content/data";
 import { SectionHeading } from "./SectionHeading";
 import { Reveal } from "./Reveal";
-import { ArrowUpRightIcon, ExternalIcon, GitHubIcon } from "./icons";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { FaGithub } from "react-icons/fa6";
+import Image from "next/image";
 
 export function Projects() {
   const t = useTranslations("projects");
@@ -11,7 +13,7 @@ export function Projects() {
     <section id="projects" className="mx-auto max-w-5xl scroll-mt-24 px-6 py-24">
       <SectionHeading index="03">{t("title")}</SectionHeading>
       <Reveal>
-        <p className="-mt-4 mb-10 max-w-2xl text-[var(--color-muted)]">
+        <p className="-mt-4 mb-10 max-w-2xl text-muted">
           {t("subtitle")}
         </p>
       </Reveal>
@@ -30,17 +32,20 @@ export function Projects() {
               delay={i * 80}
               className={project.featured ? "sm:col-span-2" : ""}
             >
-              <article className="group surface-transition relative flex h-full flex-col overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-accent)] hover:shadow-lg hover:shadow-black/5">
+              <article className="group surface-transition relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-lg hover:shadow-black/5">
                 <div
                   className={`grid ${project.featured ? "sm:grid-cols-[1.1fr_1fr]" : ""}`}
                 >
                   {/* Visual placeholder — swap for a next/image thumbnail */}
-                  <div className="relative flex aspect-video items-center justify-center overflow-hidden bg-linear-to-br from-[var(--color-accent)]/12 to-[var(--color-accent)]/5">
-                    <span className="bg-linear-to-br from-[var(--color-accent)] to-[var(--color-accent-hover)] bg-clip-text text-4xl font-semibold text-transparent transition-transform duration-500 group-hover:scale-110">
-                      {t(`items.${project.id}.name`).slice(0, 2)}
-                    </span>
+                  <div className="relative flex aspect-video items-center justify-center overflow-hidden bg-linear-to-br from-accent/12 to-accent/5">
+                    <Image
+                      src={`/assets/projects/${project.id}.png`}
+                      alt={t(`items.${project.id}.name`)}
+                      fill
+                      className="object-cover"
+                    />
                     {project.featured && (
-                      <span className="absolute left-3 top-3 rounded-full bg-[var(--color-bg)]/70 px-2.5 py-1 text-[11px] font-medium text-[var(--color-accent)] backdrop-blur">
+                      <span className="absolute left-3 top-3 rounded-full bg-bg/70 px-2.5 py-1 text-[11px] font-medium text-accent backdrop-blur">
                         {t("featuredLabel")}
                       </span>
                     )}
@@ -49,10 +54,10 @@ export function Projects() {
                   <div className="flex flex-1 flex-col p-6">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <h3 className="text-lg font-semibold text-[var(--color-fg)] transition-colors group-hover:text-[var(--color-accent)]">
+                        <h3 className="text-lg font-semibold text-fg transition-colors group-hover:text-accent">
                           {t(`items.${project.id}.name`)}
                         </h3>
-                        <p className="mt-0.5 font-mono text-xs text-[var(--color-muted)]">
+                        <p className="mt-0.5 font-mono text-xs text-muted">
                           {t(`items.${project.id}.meta`)}
                         </p>
                       </div>
@@ -61,7 +66,7 @@ export function Projects() {
                           className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium ${
                             badge.tone === "live"
                               ? "bg-green-500/12 text-green-700 dark:text-green-400"
-                              : "bg-[var(--color-accent)]/12 text-[var(--color-accent)]"
+                              : "bg-accent/12 text-accent"
                           }`}
                         >
                           {badge.text}
@@ -69,7 +74,7 @@ export function Projects() {
                       )}
                     </div>
 
-                    <p className="mt-3 text-sm leading-relaxed text-[var(--color-muted)]">
+                    <p className="mt-3 text-sm leading-relaxed text-muted">
                       {t(`items.${project.id}.description`)}
                     </p>
 
@@ -77,7 +82,7 @@ export function Projects() {
                       {project.tags.map((tag) => (
                         <li
                           key={tag}
-                          className="rounded-full border border-[var(--color-border)] px-2.5 py-0.5 font-mono text-xs text-[var(--color-muted)]"
+                          className="rounded-full border border-border px-2.5 py-0.5 font-mono text-xs text-muted"
                         >
                           {tag}
                         </li>
@@ -91,9 +96,9 @@ export function Projects() {
                             href={project.repo}
                             target="_blank"
                             rel="noreferrer noopener"
-                            className="inline-flex items-center gap-1.5 text-sm text-[var(--color-muted)] transition-colors hover:text-[var(--color-accent)]"
+                            className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-accent"
                           >
-                            <GitHubIcon width={16} height={16} />
+                            <FaGithub size={16} />
                             {t("viewRepo")}
                           </a>
                         )}
@@ -102,9 +107,9 @@ export function Projects() {
                             href={project.demo}
                             target="_blank"
                             rel="noreferrer noopener"
-                            className="inline-flex items-center gap-1.5 text-sm text-[var(--color-muted)] transition-colors hover:text-[var(--color-accent)]"
+                            className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-accent"
                           >
-                            <ExternalIcon width={16} height={16} />
+                            <ExternalLink width={16} height={16} />
                             {t("viewDemo")}
                           </a>
                         )}
@@ -113,9 +118,10 @@ export function Projects() {
                   </div>
                 </div>
 
-                <ArrowUpRightIcon
+                <ArrowUpRight
+                  size={20}
                   aria-hidden
-                  className="pointer-events-none absolute right-5 top-5 text-[var(--color-muted)] opacity-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--color-accent)] group-hover:opacity-100"
+                  className="pointer-events-none absolute right-5 top-5 text-[var(--color-muted)] opacity-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent group-hover:opacity-100"
                 />
               </article>
             </Reveal>

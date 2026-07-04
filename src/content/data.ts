@@ -6,11 +6,12 @@
 
 export const site = {
   email: "emiliojassodev@gmail.com",
-  github: "https://github.com/emiliojasso",
-  linkedin: "https://www.linkedin.com/in/emiliojasso",
+  github: "https://github.com/emiliojasso19",
+  linkedin: "https://www.linkedin.com/in/emilio-jasso",
   repo: "https://github.com/emiliojasso/portfolio",
   cv_es: "/cv-emilio-jasso-es.pdf",
   cv_en: "/cv-emilio-jasso-en.pdf",
+  location: "Veracruz, Mexico",
 } as const;
 
 export type ExperienceEntry = {
@@ -50,7 +51,8 @@ export const projects: ProjectEntry[] = [
     id: "maternico",
     featured: true,
     tags: ["React Native", "Laravel", "REST", "UX"],
-    repo: undefined,
+    demo: undefined,
+    repo: "https://github.com/henryenoch22/proyecto-uv",
   },
   {
     id: "domuschores",
@@ -63,13 +65,15 @@ export const projects: ProjectEntry[] = [
       "PostgreSQL",
       "JWT",
     ],
-    repo: undefined,
+    demo: undefined,
+    repo: "https://github.com/emiliojasso19/domus",
   },
   {
     id: "print-orders",
     featured: false,
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "REST"],
-    repo: undefined,
+    demo: undefined,
+    repo: "https://github.com/rafaelmerlin23/imprenta-vazquez-next.js",
   },
 ];
 

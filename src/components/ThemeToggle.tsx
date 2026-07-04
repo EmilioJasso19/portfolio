@@ -2,7 +2,7 @@
 
 import { useTheme } from "next-themes";
 import { useTranslations } from "next-intl";
-import { MoonIcon, SunIcon } from "./icons";
+import { Moon, Sun } from "lucide-react";
 import { useHydrated } from "./useHydrated";
 
 export function ThemeToggle() {
@@ -24,9 +24,9 @@ export function ThemeToggle() {
       {/* Render a stable icon until mounted to avoid hydration mismatch */}
       <span className="sr-only">{label}</span>
       {mounted && isDark ? (
-        <SunIcon aria-hidden />
+        <Sun size={20} aria-hidden />
       ) : (
-        <MoonIcon aria-hidden />
+        <Moon size={20} aria-hidden />
       )}
     </button>
   );

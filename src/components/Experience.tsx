@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { experiences } from "@/content/data";
 import { SectionHeading } from "./SectionHeading";
 import { Reveal } from "./Reveal";
+import { TechBadge } from "./TechBadge";
 
 type ExperienceItem = {
   company: string;
@@ -60,12 +61,7 @@ export function Experience() {
 
               <ul className="mt-4 flex flex-wrap gap-2">
                 {experiences[i]?.tags.map((tag) => (
-                  <li
-                    key={tag}
-                    className="surface-transition rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1 text-xs text-[var(--color-muted)] hover:bg-[var(--color-accent)] hover:text-[var(--color-accent-foreground)] transition-colors duration-300"
-                  >
-                    {tag}
-                  </li>
+                  <TechBadge key={tag}>{tag}</TechBadge>
                 ))}
               </ul>
             </div>

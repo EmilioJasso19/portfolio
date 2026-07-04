@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { site } from "@/content/data";
-import { DownloadIcon } from "./icons";
+import { Download } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 import { LocaleToggle } from "./LocaleToggle";
 
@@ -70,7 +70,7 @@ export function Header({ locale }: HeaderProps) {
             download
             className="ml-2 inline-flex items-center gap-1.5 rounded-md border border-[var(--color-accent)] px-3 py-1.5 text-sm font-medium text-[var(--color-accent)] transition-colors hover:bg-[var(--color-accent)] hover:text-white"
           >
-            <DownloadIcon width={16} height={16} />
+            <Download width={16} height={16} />
             {t("downloadCv")}
           </a>
           <div className="mx-2 h-6 w-px bg-[var(--color-border)]" />
@@ -124,7 +124,7 @@ export function Header({ locale }: HeaderProps) {
                 onClick={() => setOpen(false)}
                 className="mt-2 inline-flex items-center gap-1.5 rounded-md border border-[var(--color-accent)] px-3 py-2 font-medium text-[var(--color-accent)]"
               >
-                <DownloadIcon width={16} height={16} />
+                <Download width={16} height={16} />
                 {t("downloadCv")}
               </a>
             </li>
