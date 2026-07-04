@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/* next-themes toggles the `.dark` class on <html>; Tailwind 4 defaults to
+   prefers-color-scheme, so we declare the class-based variant manually. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---- Design tokens ------------------------------------------------------ */
+@theme {
+  --font-sans:
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+
+  /* Light mode — white + warm orange, stone-family neutrals */
+  --color-bg: #ffffff;
+  --color-surface: #fafaf9;
+  --color-fg: #1c1917;
+  --color-muted: #57534e;
+  --color-accent: #ea580c;
+  --color-accent-hover: #c2410c;
+  --color-border: #e7e5e4;
+
+  /* Selection highlight */
+  --color-selection: #fed7aa;
+}
+
+/* Dark mode — warm, softened orange so it doesn't vibrate on dark surfaces */
+.dark {
+  --color-bg: #1a1614;
+  --color-surface: #292524;
+  --color-fg: #f5f5f4;
+  --color-muted: #a8a29e;
+  --color-accent: #fb923c;
+  --color-accent-hover: #fdba74;
+  --color-border: #44403c;
+  --color-selection: #7c2d12;
+}
+
+/* ---- Base --------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* Smooth, pleasant light/dark transition */
+    transition:
+      background-color 0.4s ease,
+      color 0.4s ease;
+  }
+
+  ::selection {
+    background-color: var(--color-selection);
+    color: var(--color-fg);
+  }
+
+  /* Visible, warm focus ring for keyboard users */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  a,
+  button {
+    color: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ---- Utilities ---------------------------------------------------------- */
+@utility surface-transition {
+  transition:
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    color 0.4s ease;
+}
+
+/* ---- Scroll reveal ------------------------------------------------------
+   Content is visible by default so it can NEVER be trapped invisible if JS
+   is blocked or fails. The hidden pre-animation state applies only once the
+   pre-paint inline script has added `.js` to <html>; `.reveal-fallback`
+   (added on a timeout) force-reveals everything as a safety net. */
+.reveal {
+  opacity: 1;
+}
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+  will-change: opacity, transform;
+}
+
+.js .reveal[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-fallback .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .js .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

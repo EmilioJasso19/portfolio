@@ -1,0 +1,132 @@
+{
+  "meta": {
+    "title": "Emilio Jasso — Frontend Developer",
+    "description": "Frontend developer with full-stack experience, based in Veracruz, Mexico. I build accessible, scalable web and mobile apps with React, React Native, Laravel and NestJS."
+  },
+  "nav": {
+    "about": "About",
+    "experience": "Experience",
+    "projects": "Projects",
+    "contact": "Contact",
+    "downloadCv": "Download CV",
+    "skipToContent": "Skip to content",
+    "menu": "Open menu"
+  },
+  "theme": {
+    "toggle": "Toggle theme",
+    "light": "Switch to light mode",
+    "dark": "Switch to dark mode"
+  },
+  "locale": {
+    "switch": "Change language",
+    "en": "English",
+    "es": "Spanish"
+  },
+  "hero": {
+    "greeting": "Hi, my name is",
+    "name": "Emilio Jasso.",
+    "role": "I build for the web and mobile.",
+    "tagline": "I'm a frontend developer with full-stack experience who turns messy, manual workflows into fast, accessible products. Right now I focus on React, React Native, Laravel and NestJS, with about two years shipping real software people use every day.",
+    "ctaProjects": "See my work",
+    "ctaContact": "Get in touch",
+    "social": "Social links"
+  },
+  "about": {
+    "title": "About",
+    "p1": "I'm Andrés Emilio Jasso López, a frontend developer based in Veracruz, Mexico, with a solid full-stack background. I like the part of the job where a vague requirement becomes a clean interface and a workflow that used to take days suddenly takes minutes.",
+    "p2": "Over the last two years I've shipped enterprise web apps and mobile apps end to end, designing responsive UIs, wiring up REST APIs, and automating processes that people genuinely dreaded doing by hand.",
+    "p3": "I'm finishing my Software Engineering degree at Universidad Veracruzana, and I work comfortably in English (B2). These are the tools I reach for most:",
+    "educationLabel": "Education",
+    "education": "B.Eng. in Software Engineering - Universidad Veracruzana (Aug 2022 - Jul 2026)",
+    "photoAlt": "Portrait of Emilio Jasso"
+  },
+  "skills": {
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "data": "Data & state",
+    "tools": "Tools"
+  },
+  "experience": {
+    "title": "Where I've worked",
+    "items": [
+      {
+        "company": "ADMONTECH",
+        "role": "Full-Stack Developer",
+        "location": "Coatzacoalcos, Veracruz",
+        "period": "Mar 2024 – Dec 2025",
+        "bullets": [
+          "Built enterprise web applications with Laravel, Blade, Livewire, JavaScript and MySQL.",
+          "Designed responsive interfaces and integrated REST APIs for payroll, inventory and management modules.",
+          "Shipped an automated payroll module (HR API integration + Excel import) that cut manual work and reduced errors.",
+          "Automated PDF inventory report generation, reducing turnaround time from 2 days to 1-2 hours.",
+          "Collaborated day to day with Git and a Kanban workflow."
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "title": "Some things I've built",
+    "subtitle": "A few projects I'm proud of, ordered by the impact they had.",
+    "production": "In production",
+    "award": "2nd place",
+    "viewRepo": "View source",
+    "viewDemo": "Live demo",
+    "featuredLabel": "Featured project",
+    "items": {
+      "rotomfit": {
+        "name": "RotomFit",
+        "meta": "Freelance · 2025–2026",
+        "description": "A management platform for physiotherapy clinics: appointment booking, exercise-routine builder and patient records in one place. Currently live in production with 60+ registered users.",
+        "imageAlt": "RotomFit physiotherapy management platform"
+      },
+      "maternico": {
+        "name": "MaterniCo",
+        "meta": "Team project · Won 2nd place, regional contest",
+        "description": "A mobile app for maternal care — vaccination calendar, appointment agenda, resource library and REST-based auth. Designed the UX alongside a multidisciplinary team; took 2nd place in a regional competition.",
+        "imageAlt": "MaterniCo maternal care mobile app"
+      },
+      "domuschores": {
+        "name": "DomusChores",
+        "meta": "Personal project · 2026",
+        "description": "A household-chore management app with JWT auth, role-based authorization and a scalable architecture using Expo Router and Zustand, plus local persistence via AsyncStorage and SecureStore.",
+        "imageAlt": "DomusChores household task management app"
+      },
+      "print-orders": {
+        "name": "Print Order Management System",
+        "meta": "Team project · 2025 · Frontend",
+        "description": "Responsive dashboards for administrators and clients: reusable components, REST API integration, and a Git-based workflow with code reviews. Owned the frontend end to end.",
+        "imageAlt": "Print order management dashboard"
+      }
+    }
+  },
+  "contact": {
+    "title": "Get in touch",
+    "subtitle": "I'm open to frontend, backend or full-stack roles, freelance work, or just a good conversation. Drop me a line and I'll get back to you.",
+    "emailLabel": "Email me directly",
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "Your name",
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
+      "message": "Message",
+      "messagePlaceholder": "Tell me about your project or just say hi.",
+      "submit": "Send message",
+      "sending": "Sending…",
+      "success": "Thanks! Your message is on its way. I'll reply soon.",
+      "error": "Something went wrong. Please email me directly instead.",
+      "required": "This field is required.",
+      "invalidEmail": "Please enter a valid email address."
+    }
+  },
+  "footer": {
+    "builtWith": "Designed & built by Emilio Jasso with Next.js and Tailwind CSS.",
+    "source": "Source",
+    "backToTop": "Back to top"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "This page wandered off.",
+    "description": "The link is broken or the page moved. Let's get you back to solid ground.",
+    "home": "Take me home"
+  }
+}
